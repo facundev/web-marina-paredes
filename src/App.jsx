@@ -61,11 +61,18 @@ function SobreMarina() {
     <section className="sobre-marina" id="sobre-marina" aria-labelledby="titulo-marina">
       <h2 id="titulo-marina">Sobre <em>Marina</em></h2>
       <div>
-        <p className="saludo">Soy Marina Paredes, abogada.</p>
+        <p className="saludo"><strong>Soy Marina Paredes, abogada.</strong></p>
         <p>
-          Mi objetivo es brindarte acompañamiento profesional.
-          Atiendo de forma presencial en Rosario y también online.
+          Acompaño a personas y trabajadores que necesitan orientación ante una
+          situación legal. Mi compromiso es brindar una atención cercana y
+          profesional, adaptada a cada caso.
         </p>
+        <p>
+          Sé que estos momentos pueden generar dudas e incertidumbre. Por eso,
+          busco explicarte tus opciones y los pasos a seguir de forma clara,
+          para que puedas tomar decisiones con mayor tranquilidad.
+        </p>
+        <p>Atiendo de forma presencial en Rosario y también online.</p>
       </div>
     </section>
   )
