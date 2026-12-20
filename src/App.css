@@ -1,0 +1,262 @@
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--margen);
+  border-bottom: 1px solid #ac895580;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: 500 1.6rem/1.2 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.marca span {
+  display: block;
+  margin-top: 0.35rem;
+  font: 600 0.7rem/1.2 'DM Sans Variable', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+}
+
+.encabezado nav {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  font-weight: 550;
+}
+
+.encabezado a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.encabezado a:last-child {
+  border: 1px solid var(--violeta);
+  border-radius: 0.45rem;
+  padding: 0.65rem 1.2rem;
+}
+
+.encabezado a:last-child:hover {
+  background: #efeaf2;
+  text-decoration: none;
+}
+
+.portada {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  align-items: center;
+  min-height: min(55vw, calc(100svh - 6.8rem));
+}
+
+.presentacion {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0 5rem var(--margen);
+}
+
+h1 {
+  font: 450 clamp(3rem, 5.6vw, 5.4rem)/1.09 var(--serif);
+  letter-spacing: -0.04em;
+}
+
+h1 em {
+  font-weight: 450;
+}
+
+.presentacion p {
+  color: var(--texto);
+  font-size: clamp(1.06rem, 1.4vw, 1.3rem);
+  line-height: 1.65;
+  margin: 1.8rem 0 2.1rem;
+  text-wrap: pretty;
+}
+
+.presentacion p span {
+  display: block;
+}
+
+.consulta {
+  gap: 0.8rem;
+  padding: 1.1rem 1.65rem;
+  border-radius: 0.45rem;
+  background: var(--violeta);
+  color: white;
+  font-weight: 600;
+  font-size: 1.06rem;
+}
+
+.consulta:hover {
+  background: #5c386f;
+}
+
+.paisaje {
+  align-self: start;
+  justify-self: end;
+  width: min(54vw, 55rem);
+  height: auto;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to right, transparent, black 15%);
+}
+
+.sobre-marina,
+.contacto {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  column-gap: 6%;
+  align-items: center;
+  padding: clamp(3rem, 6vw, 6rem) var(--margen);
+  border-top: 1px solid #ac895580;
+}
+
+.sobre-marina h2,
+.contacto h2 {
+  margin: 0;
+  font: 450 clamp(2.65rem, 4.6vw, 4.5rem)/1.1 var(--serif);
+  letter-spacing: -0.03em;
+}
+
+.sobre-marina p,
+.contacto p {
+  font-size: clamp(1.06rem, 1.4vw, 1.3rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.sobre-marina p {
+  max-width: 52ch;
+  color: var(--texto);
+}
+
+.sobre-marina .saludo {
+  margin-bottom: 0.75rem;
+  font: 450 clamp(1.65rem, 2.35vw, 2.25rem)/1.25 var(--serif);
+  letter-spacing: -0.03em;
+  color: var(--violeta);
+}
+
+.contacto {
+  background: var(--violeta);
+  color: var(--marfil);
+  border-color: var(--dorado);
+}
+
+.contacto p {
+  margin-top: 0.75rem;
+}
+
+.canales {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem clamp(0.75rem, 2.2vw, 2rem);
+}
+
+.contacto .consulta {
+  background: var(--marfil);
+  color: var(--violeta);
+}
+
+.contacto .consulta:hover {
+  background: #efeaf2;
+}
+
+.contacto .instagram {
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: var(--dorado);
+  text-underline-offset: 0.35em;
+}
+
+.contacto .instagram:hover {
+  text-decoration-color: currentColor;
+}
+
+.contacto a:focus-visible {
+  outline-color: var(--marfil);
+}
+
+@media (max-width: 54rem) {
+  .sobre-marina,
+  .contacto {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
+
+  .encabezado {
+    padding-block: 1rem;
+  }
+
+  .marca {
+    font-size: 1.25rem;
+    gap: 0.65rem;
+  }
+
+  .marca img {
+    width: 3rem;
+    height: auto;
+  }
+
+  .marca span {
+    font-size: 0.6rem;
+  }
+
+  .encabezado nav {
+    gap: 0.15rem;
+  }
+
+  .encabezado a,
+  .encabezado a:last-child {
+    width: 44px;
+    padding: 0;
+    border: 0;
+  }
+
+  .encabezado a span {
+    display: none;
+  }
+
+  .portada {
+    display: block;
+  }
+
+  .presentacion {
+    padding: clamp(2.5rem, 8vw, 4rem) var(--margen) 0;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 11vw, 4.4rem);
+  }
+
+  .presentacion p {
+    margin: 1.3rem 0 1.6rem;
+    max-width: 28rem;
+  }
+
+  .paisaje {
+    display: block;
+    width: min(100%, 35rem);
+    margin: 2rem 0 0 auto;
+    mask-image: linear-gradient(to bottom, transparent, black 10%);
+  }
+}
+
+@media (max-width: 30rem) {
+  .canales {
+    flex-direction: column;
+  }
+
+  .consulta {
+    width: 100%;
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .marca img {
+    display: none;
+  }
+}
