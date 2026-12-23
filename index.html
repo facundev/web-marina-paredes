@@ -3,12 +3,75 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/lora/files/lora-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2" />
+    <link rel="stylesheet" href="/src/index.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Marina Paredes, abogada en Rosario. Consultas por cuota alimentaria, régimen de visitas y divorcios. Atención online y presencial." />
-    <title>Marina Paredes · Abogada en Rosario</title>
+    <title>Marina Paredes | Abogada en Rosario · Derecho de familia</title>
+    <meta name="description" content="Consultá a Marina Paredes, abogada en Rosario, por cuota alimentaria, régimen de visitas y divorcios. Atención presencial y online con consultas aranceladas." />
+    <link rel="canonical" href="https://abogadamarinaparedes.com.ar/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content="https://abogadamarinaparedes.com.ar/" />
+    <meta property="og:title" content="Marina Paredes · Abogada en Rosario" />
+    <meta property="og:description" content="Asesoramiento legal para vos y tu familia. Consultas aranceladas, presenciales en Rosario y online." />
+    <meta property="og:image" content="https://abogadamarinaparedes.com.ar/marina-paredes.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Marina Paredes, abogada en Rosario · Derecho de familia" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LegalService",
+        "name": "Marina Paredes · Abogada",
+        "url": "https://abogadamarinaparedes.com.ar/",
+        "description": "Derecho de familia, sucesiones, derecho laboral y ART. Consultas aranceladas presenciales en Rosario y online.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rosario",
+          "addressRegion": "Santa Fe",
+          "addressCountry": "AR"
+        },
+        "sameAs": ["https://www.instagram.com/abogadamarinaparedes/"]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div class="carga" aria-hidden="true" hidden>
+      <svg width="88" height="83" viewBox="0 0 64 60"><use href="/favicon.svg#mp" /></svg>
+    </div>
+    <script>
+      // Funciona antes de hidratar React. Si el script no corre, la portada queda visible.
+      {
+        const pagina = document.documentElement
+        function mostrarPortada() {
+          if (!pagina.classList.contains('cargando')) return
+          clearTimeout(limite)
+          clearTimeout(indicador)
+          pagina.classList.remove('cargando')
+          pagina.classList.replace('con-indicador', 'entrada-portada')
+        }
+        // Evitar un destello del monograma si los recursos ya están en caché.
+        const indicador = setTimeout(() => pagina.classList.add('con-indicador'), 120)
+        const limite = setTimeout(mostrarPortada, Math.max(0, 2500 - performance.now()))
+        pagina.classList.add('cargando')
+        document.addEventListener('readystatechange', () => {
+          // Si vence el límite, el texto y el botón quedan disponibles mientras la foto termina de decodificarse.
+          const foto = document.querySelector('.foto-portada')
+          pagina.classList.add('foto-pendiente')
+          // Si la imagen falla queda el fondo marfil y el resto de la portada sigue accesible.
+          const fotoLista = foto.decode().then(() => pagina.classList.remove('foto-pendiente'))
+          Promise.allSettled([
+            document.fonts.load('450 1em "Lora Variable"'),
+            document.fonts.load('400 1em "DM Sans Variable"'),
+            fotoLista,
+          ]).then(mostrarPortada)
+        }, { once: true })
+      }
+    </script>
+    <div id="root"><!--pagina--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

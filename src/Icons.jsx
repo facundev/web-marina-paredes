@@ -1,3 +1,48 @@
+function IconoServicio({ children }) {
+  return (
+    <svg aria-hidden="true" width="52" height="52" viewBox="0 0 48 48"
+      fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      {children}
+    </svg>
+  )
+}
+
+export function CuidadoIcon() {
+  return (
+    <IconoServicio>
+      <path d="M25 22C21 18 15 14 15 9.5a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3C35 14 29 18 25 22Z" />
+      <path d="M4 28h6v14H4zM10 30l5-3a7 7 0 0 1 6-1l8 2a3 3 0 0 1-1 6l-8-1M10 39l12 4a8 8 0 0 0 7-1l14-12c2-2 0-6-3-4l-9 5" />
+    </IconoServicio>
+  )
+}
+
+export function CalendarioIcon() {
+  return (
+    <IconoServicio>
+      <rect x="5" y="9" width="38" height="33" rx="4" />
+      <path d="M5 18h38M15 5v8M33 5v8M17 30l5 5 10-11" />
+    </IconoServicio>
+  )
+}
+
+export function AnillosIcon() {
+  return (
+    <IconoServicio>
+      <circle cx="16" cy="27" r="13" />
+      <circle cx="32" cy="27" r="13" />
+      <path d="M16 14l-5-6 3-3h4l3 3z" />
+    </IconoServicio>
+  )
+}
+
+export function FlechaIcon() {
+  return (
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 12h16m-7-7 7 7-7 7" />
+    </svg>
+  )
+}
+
 export function InstagramIcon() {
   return (
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">

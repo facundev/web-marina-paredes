@@ -1,112 +1,121 @@
-.servicios {
-  --separador: 1px solid #ac895580;
-  margin-top: clamp(2rem, 5vw, 5rem);
-  border-top: var(--separador);
-}
-
 .grupo-servicios {
   display: grid;
-  grid-template-columns: 36% 1fr;
-  column-gap: 6%;
   align-items: start;
-  padding: clamp(3rem, 6vw, 6rem) var(--margen);
+  padding: var(--espacio) var(--margen);
 }
 
 .familia {
-  background: #f2edf4;
-  grid-template-rows: auto 1fr;
-  row-gap: 1.5rem;
-}
-
-.grupo-servicios h2,
-.lista-servicios h3 {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 450;
-  letter-spacing: -0.03em;
-}
-
-.grupo-servicios h2 {
-  font-size: clamp(2.65rem, 4.6vw, 4.5rem);
-  line-height: 1.1;
-}
-
-.familia em {
-  display: block;
-}
-
-.familia a {
-  justify-self: start;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-  text-decoration-color: var(--dorado);
-}
-
-.familia a:hover {
-  text-decoration-color: currentColor;
+  background: var(--violeta);
+  color: var(--marfil);
+  gap: clamp(2rem, 4vw, 4rem);
 }
 
 .lista-servicios {
-  grid-column: 2;
-  grid-row: 1 / -1;
-  margin: 0;
-  padding: 0;
   list-style: none;
-}
-
-.lista-servicios li + li {
-  margin-top: 1.7rem;
-  padding-top: 1.7rem;
-  border-top: var(--separador);
+  padding: 0;
 }
 
 .lista-servicios h3 {
-  font-size: clamp(1.65rem, 2.35vw, 2.25rem);
-  line-height: 1.2;
+  font: 450 clamp(1.6rem, 2.2vw, 2.1rem)/1.2 var(--serif);
+  letter-spacing: -0.03em;
 }
 
 .lista-servicios p {
-  max-width: 56ch;
-  margin-top: 0.6rem;
   font-size: clamp(1rem, 1.25vw, 1.15rem);
   line-height: 1.55;
-  color: var(--texto);
   text-wrap: pretty;
 }
 
+.familia ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.familia li {
+  padding-inline: clamp(1.5rem, 3vw, 3rem);
+}
+
+.familia li + li {
+  border-left: 1px solid #e5c89273;
+}
+
+.familia li:first-child { padding-left: 0; }
+.familia li:last-child { padding-right: 0; }
+
+.familia li svg {
+  display: block;
+  color: var(--oro-claro);
+  margin-bottom: 1.4rem;
+}
+
+.familia p {
+  margin-top: 0.85rem;
+  color: #f1e9f3;
+}
+
 .otras-areas {
-  border-top: var(--separador);
-  padding-block: clamp(2.5rem, 4vw, 4rem);
+  grid-template-columns: 28% 1fr;
+  gap: 2rem 5%;
 }
 
 .otras-areas h2 {
   font-size: clamp(2rem, 3vw, 3rem);
 }
 
+.otras-areas li div {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 0.55rem 4%;
+  align-items: baseline;
+}
+
+.otras-areas li + li {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: var(--separador);
+}
+
 .otras-areas h3 {
   font-size: clamp(1.35rem, 1.8vw, 1.7rem);
 }
 
-@media (max-width: 54rem) {
-  .grupo-servicios {
-    display: block;
+.otras-areas p {
+  color: var(--texto);
+}
+
+@media (max-width: 58rem) {
+  .familia ul, .otras-areas {
+    grid-template-columns: 1fr;
   }
 
-  .grupo-servicios h2 {
-    margin-bottom: 2rem;
+  .familia li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(0.8rem, 3vw, 1.5rem);
+    padding: 0;
   }
 
-  .familia em {
-    display: inline;
+  .familia li svg {
+    width: clamp(2.25rem, 10vw, 3rem);
+    height: auto;
+    margin: 0;
   }
 
-  .familia a {
+  .familia li + li {
+    border-left: none;
+    border-top: 1px solid #e5c89273;
+    padding-top: 1.5rem;
     margin-top: 1.5rem;
   }
 
-  .lista-servicios li + li {
-    margin-top: 1.25rem;
-    padding-top: 1.25rem;
+  .familia p {
+    margin-top: 0.55rem;
+    max-width: 52ch;
+  }
+}
+
+@media (max-width: 40rem) {
+  .otras-areas li div {
+    grid-template-columns: 1fr;
   }
 }

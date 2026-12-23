@@ -1,13 +1,17 @@
 .encabezado {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   padding: 1.5rem var(--margen);
-  border-bottom: 1px solid #ac895580;
+  border-bottom: var(--separador);
 }
 
 .marca {
+  --tinta-m: var(--violeta);
+  --tinta-p: var(--dorado);
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -23,54 +27,78 @@
   letter-spacing: 0.28em;
 }
 
-.encabezado nav {
+.enlaces-escritorio {
   display: flex;
-  flex-shrink: 0;
   align-items: center;
-  gap: 2.25rem;
+  gap: clamp(1.25rem, 2.7vw, 2.75rem);
+}
+
+.encabezado nav {
+  flex-shrink: 0;
   font-weight: 550;
+}
+
+.menu {
+  display: none;
 }
 
 .encabezado a:hover {
   text-decoration: underline;
   text-underline-offset: 0.3em;
-}
-
-.encabezado a:last-child {
-  border: 1px solid var(--violeta);
-  border-radius: 0.45rem;
-  padding: 0.65rem 1.2rem;
-}
-
-.encabezado a:last-child:hover {
-  background: #efeaf2;
-  text-decoration: none;
+  text-decoration-color: var(--dorado);
 }
 
 .portada {
+  /* Encuadre (horizontal y vertical) y velo marfil detrás del texto. */
+  --posicion: right top;
+  --velo: linear-gradient(90deg, #faf8f5eb, #faf8f5b8 46%, transparent 66%);
+  --posicion-movil: right top;
+  --velo-movil: linear-gradient(transparent 45%, #faf8f5b8 70%, var(--marfil) 96%);
+  --alto-foto-movil: clamp(17rem, 80vw, 23rem);
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 50% 50%;
   align-items: center;
-  min-height: min(55vw, calc(100svh - 6.8rem));
+  min-height: min(45vw, 45rem);
+  padding: clamp(3rem, 6vw, 6rem) var(--margen);
+}
+
+.foto-portada, .portada::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.foto-portada {
+  object-fit: cover;
+  object-position: var(--posicion);
+}
+
+.portada::before {
+  content: '';
+  background: var(--velo);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.foto-pendiente .foto-portada {
+  visibility: hidden;
 }
 
 .presentacion {
   position: relative;
-  z-index: 1;
-  padding: 4rem 0 5rem var(--margen);
+  max-width: 50%;
 }
 
 h1 {
-  font: 450 clamp(3rem, 5.6vw, 5.4rem)/1.09 var(--serif);
+  font: 450 clamp(2.625rem, 5.6vw, 5.4rem)/1.09 var(--serif);
   letter-spacing: -0.04em;
 }
 
-h1 em {
-  font-weight: 450;
-}
-
 .presentacion p {
-  color: var(--texto);
+  color: var(--violeta);
   font-size: clamp(1.06rem, 1.4vw, 1.3rem);
   line-height: 1.65;
   margin: 1.8rem 0 2.1rem;
@@ -95,30 +123,55 @@ h1 em {
   background: #5c386f;
 }
 
-.paisaje {
-  align-self: start;
-  justify-self: end;
-  width: min(54vw, 55rem);
-  height: auto;
-  mix-blend-mode: multiply;
-  mask-image: linear-gradient(to right, transparent, black 15%);
-}
-
 .sobre-marina,
 .contacto {
   display: grid;
-  grid-template-columns: 36% 1fr;
+  grid-template-columns: 1fr auto;
   column-gap: 6%;
   align-items: center;
-  padding: clamp(3rem, 6vw, 6rem) var(--margen);
-  border-top: 1px solid #ac895580;
+  padding: var(--espacio) var(--margen);
+  border-top: var(--separador);
 }
 
-.sobre-marina h2,
-.contacto h2 {
-  margin: 0;
-  font: 450 clamp(2.65rem, 4.6vw, 4.5rem)/1.1 var(--serif);
-  letter-spacing: -0.03em;
+.sobre-marina {
+  background: var(--lavanda);
+  grid-template-columns: auto 1fr;
+  justify-content: center;
+  column-gap: 10%;
+}
+
+.retrato {
+  --ancho: min(35vw, 27rem);
+  --radio-x: calc(var(--ancho) * 0.3);
+  --radio-y: var(--radio-x);
+  --separacion: clamp(6px, 6px + 0.2vw, 10px);
+  --offset: calc(var(--separacion) + 1px);
+  box-sizing: content-box;
+  width: var(--ancho);
+  padding: var(--separacion);
+  border: 1px solid var(--dorado);
+  /* Sumar el espacio y el borde a ambos radios conserva el centro de la curva. */
+  border-top-right-radius: calc(var(--radio-x) + var(--offset)) calc(var(--radio-y) + var(--offset));
+}
+
+.encuadre {
+  overflow: clip;
+  aspect-ratio: 4 / 5;
+  border-top-right-radius: var(--radio-x) var(--radio-y);
+}
+
+.encuadre img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
+  transform: scale(1.19);
+  transform-origin: right top;
+}
+
+.biografia h2 {
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
 }
 
 .sobre-marina p,
@@ -138,9 +191,23 @@ h1 em {
 }
 
 .sobre-marina .saludo {
-  font: 450 clamp(1.65rem, 2.35vw, 2.25rem)/1.25 var(--serif);
+  font: 450 clamp(1.4rem, 2vw, 1.875rem)/1.3 var(--serif);
   letter-spacing: -0.03em;
   color: var(--violeta);
+}
+
+.matricula {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.biografia .matricula {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.pie .matricula {
+  color: var(--oro-claro);
 }
 
 .contacto {
@@ -153,13 +220,6 @@ h1 em {
   margin-top: 0.75rem;
 }
 
-.canales {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem clamp(0.75rem, 2.2vw, 2rem);
-}
-
 .contacto .consulta {
   background: var(--marfil);
   color: var(--violeta);
@@ -169,28 +229,71 @@ h1 em {
   background: #efeaf2;
 }
 
-.contacto .instagram {
-  font-weight: 550;
-  text-decoration: underline;
-  text-decoration-color: var(--dorado);
-  text-underline-offset: 0.35em;
-}
-
-.contacto .instagram:hover {
-  text-decoration-color: currentColor;
-}
-
-.contacto a:focus-visible {
+.contacto a:focus-visible,
+.pie a:focus-visible {
   outline-color: var(--marfil);
 }
 
-@media (max-width: 54rem) {
-  .sobre-marina,
-  .contacto {
-    grid-template-columns: 1fr;
-    row-gap: 1.5rem;
-  }
+.pie {
+  padding-inline: var(--margen);
+  color: var(--marfil);
+  background: var(--violeta);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
 
+.pie-contenido {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 1rem 6%;
+  padding-block: clamp(1.5rem, 3vw, 3rem);
+  border-top: var(--separador);
+}
+
+.pie .marca {
+  --tinta-m: var(--marfil);
+  --tinta-p: var(--oro-claro);
+  gap: 0.75rem;
+  font-size: 1.375rem;
+}
+
+.pie .marca svg {
+  width: 3rem;
+  height: auto;
+}
+
+.pie .marca span {
+  color: var(--oro-claro);
+  font-size: 0.75rem;
+}
+
+.pie a {
+  font-weight: 550;
+  text-underline-offset: 0.35em;
+}
+
+.enlaces-pie {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.pie a[href="#inicio"] svg {
+  transform: rotate(-90deg);
+}
+
+.pie a svg {
+  color: var(--oro-claro);
+}
+
+.pie a:hover,
+.pie a:active {
+  color: var(--oro-claro);
+  text-decoration: underline;
+}
+
+@media (width < 64rem) {
   .encabezado {
     flex-wrap: wrap;
     padding-block: 1rem;
@@ -201,7 +304,7 @@ h1 em {
     gap: 0.65rem;
   }
 
-  .marca img {
+  .marca svg {
     width: 3rem;
     height: auto;
   }
@@ -210,49 +313,154 @@ h1 em {
     font-size: clamp(0.75rem, 3vw, 0.875rem);
   }
 
-  .encabezado nav {
-    gap: 0.15rem;
-  }
-
-  .encabezado a,
-  .encabezado a:last-child {
-    width: 44px;
-    padding: 0;
-    border: 0;
-  }
-
-  .encabezado a span {
-    display: none;
-  }
-
-  .portada {
+  .menu {
     display: block;
   }
 
+  .menu summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    list-style: none;
+    border-radius: 0.45rem;
+  }
+
+  .menu summary::-webkit-details-marker,
+  .enlaces-escritorio,
+  .menu:not([open]) .cerrar, .menu[open] .abrir {
+    display: none;
+  }
+
+  .menu summary span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .menu[open] summary, .menu summary:hover {
+    background: var(--lavanda);
+  }
+
+  #enlaces-movil {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: 0.5rem var(--margen) 1rem;
+    background: var(--marfil);
+    border-block: var(--separador);
+    box-shadow: 0 1rem 1.5rem #40264f12;
+    max-height: calc(100dvh - 6rem);
+    overflow: auto;
+  }
+
+  #enlaces-movil a {
+    display: flex;
+    justify-content: flex-start;
+    min-height: 3.4rem;
+    outline-offset: -3px;
+  }
+
+  #enlaces-movil a + a {
+    border-top: 1px solid #ac895545;
+  }
+}
+
+@media (max-width: 54rem) {
+  .contacto {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
+
+  .pie-contenido {
+    grid-template-columns: 1fr auto;
+  }
+
+  .pie-contenido p {
+    grid-row: 2;
+  }
+
+  .enlaces-pie {
+    grid-area: 1 / 2 / 3;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 47rem) {
+  .portada {
+    padding-block: calc(var(--alto-foto-movil) * 0.69) 2rem;
+  }
+
+  .portada::before, .foto-portada {
+    height: var(--alto-foto-movil);
+  }
+
+  .foto-portada {
+    object-position: var(--posicion-movil);
+  }
+
+  .portada::before {
+    background: var(--velo-movil);
+  }
+
   .presentacion {
-    padding: clamp(2.5rem, 8vw, 4rem) var(--margen) 0;
+    max-width: none;
   }
 
   h1 {
-    font-size: clamp(2.1rem, 11vw, 4.4rem);
+    font-size: clamp(2.1rem, 11vw, 3.6rem);
   }
 
   .presentacion p {
     margin: 1.3rem 0 1.6rem;
     max-width: 28rem;
   }
+}
 
-  .paisaje {
-    display: block;
-    width: min(100%, 35rem);
-    margin: 2rem 0 0 auto;
-    mask-image: linear-gradient(to bottom, transparent, black 10%);
+@media (max-width: 48rem) {
+  .sobre-marina {
+    grid-template-columns: 1fr;
+    row-gap: 2.25rem;
+  }
+
+  .retrato {
+    --ancho: min(80vw, 22rem);
+    --radio-y: calc(var(--ancho) * 0.24);
+    justify-self: center;
+  }
+
+  .encuadre {
+    aspect-ratio: 1;
+  }
+
+  .encuadre img {
+    transform: scale(1.23);
   }
 }
 
 @media (max-width: 30rem) {
-  .canales {
-    flex-direction: column;
+  .pie-contenido {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    row-gap: 0.75rem;
+    padding-bottom: 1rem;
+  }
+
+  .enlaces-pie {
+    grid-area: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
   }
 
   .consulta {
@@ -262,22 +470,11 @@ h1 em {
 }
 
 @media (max-width: 23rem) {
-  .encabezado {
-    padding-inline: 4vw 2vw;
-    gap: 0.5rem;
-  }
-
   .marca {
     gap: 0.5rem;
   }
 
-  .marca img {
+  .marca svg {
     width: 12vw;
-  }
-}
-
-@media (max-width: 20rem) {
-  .encabezado {
-    justify-content: center;
   }
 }

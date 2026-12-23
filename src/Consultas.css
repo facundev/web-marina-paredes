@@ -1,0 +1,158 @@
+.consultas {
+  padding: var(--espacio) var(--margen);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem 1rem;
+  border-top: var(--separador);
+}
+
+.cabecera-consultas p {
+  margin-top: 0.8rem;
+  max-width: 62ch;
+  font-size: clamp(1.06rem, 1.4vw, 1.3rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: var(--texto);
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.controles span {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  min-width: 5rem;
+}
+
+.controles button {
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--violeta);
+  background: transparent;
+}
+
+.controles button:first-child svg {
+  transform: rotate(180deg);
+}
+
+.controles button[aria-disabled=true] {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.controles button[aria-disabled=false]:hover {
+  background: var(--violeta);
+  color: var(--marfil);
+}
+
+#lista-consultas {
+  --columnas: 3;
+  --espacio-tarjeta: 1.5rem;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: auto auto 1fr;
+  grid-auto-columns: calc((100% + var(--espacio-tarjeta)) / var(--columnas) - var(--espacio-tarjeta));
+  column-gap: var(--espacio-tarjeta);
+  position: relative;
+  min-width: 0;
+  list-style: none;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+/* Sin los controles de React queda disponible la barra de desplazamiento nativa. */
+.controles + #lista-consultas {
+  scrollbar-width: none;
+}
+
+.controles + #lista-consultas::-webkit-scrollbar {
+  display: none;
+}
+
+.tarjeta-consulta {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  row-gap: 1rem;
+  align-content: start;
+  background: #fffcf8;
+  border: var(--separador);
+  border-radius: 0.8rem;
+  scroll-snap-align: start;
+  padding: clamp(1.25rem, 2.3vw, 2rem);
+}
+
+.area-consulta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.area-consulta::before {
+  content: '';
+  width: 1.5rem;
+  border-top: 1px solid var(--dorado);
+}
+
+.tarjeta-consulta h3 {
+  font: 500 clamp(1.375rem, 1.8vw, 1.75rem)/1.25 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.tarjeta-consulta p {
+  line-height: 1.6;
+  color: var(--texto);
+  text-wrap: pretty;
+}
+
+@media (max-width: 68rem) {
+  #lista-consultas { --columnas: 2; }
+}
+
+@media (max-width: 46rem) {
+  .consultas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  #lista-consultas {
+    --columnas: 1;
+    --espacio-tarjeta: 1rem;
+  }
+
+  .tarjeta-consulta {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .controles {
+    justify-self: center;
+    grid-row: 3;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #lista-consultas { scroll-behavior: smooth; }
+  .tarjeta-consulta { transition: background-color 180ms, border-color 180ms; }
+}
+
+@media (hover: hover) {
+  .tarjeta-consulta:hover {
+    border-color: var(--dorado);
+    background: white;
+  }
+}
